@@ -1,5 +1,6 @@
 from odoo import fields, models, api  # pyright: ignore[reportMissingImports]
-from odoo.exceptions import ValidationError # pyright: ignore[reportMissingImports]
+from odoo.exceptions import ValidationError  # pyright: ignore[reportMissingImports]
+
 
 class PokeStoreFigure(models.Model):
     _name = "pokestore.figure"
@@ -31,8 +32,9 @@ class PokeStoreFigure(models.Model):
     price = fields.Float(string="Precio", required=True)
     stock = fields.Integer(string="Stock", default=0)
     active = fields.Boolean(default=True)
+    notes = fields.Text(string="Notas Internas")
     stock_value = fields.Float(
-        string="valor_stock", compute="compute_stock_valor", store=True
+        string="Valor del stock", compute="compute_stock_valor", store=True
     )
 
     @api.depends("price", "stock")
@@ -44,7 +46,9 @@ class PokeStoreFigure(models.Model):
     def _check_price_stock(self):
         for figure in self:
             if figure.price < 0:
-                raise ValidationError("Error, no puede tener un precio negativo la figura")
+                raise ValidationError(
+                    "Error, no puede tener un precio negativo la figura"
+                )
 
             if figure.stock < 0:
                 raise ValidationError("Error, no puede tener un stock negativo")
@@ -52,3 +56,21 @@ class PokeStoreFigure(models.Model):
     @api.constrains("rarity", "collection_id")
     def _check_exclusive_collection(self):
         for figure in self:
+            if figure.rarity == "exclusive" and not figure.collection_id:
+                raise ValidationError(
+                    "Una figura exclusiva debe tener una coleccion asignada"
+                )
+
+    @api.onchange("rarity")
+    def _onchange_rarity(self):
+        for figure in self:
+            if figure.rarity == "exclusive" and not figure.notes:
+                figure.notes = (
+                    "Recomendación de embalaje: caja rígida individual, "
+                    "protección interior antigolpes y sello de autenticidad."
+                )
+
+
+    def action_deplete_stock(self):
+        self.write({"stock": 0})
+        return True

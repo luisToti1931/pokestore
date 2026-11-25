@@ -11,6 +11,7 @@
                 <field name="rarity" />
                 <field name="price" />
                 <field name="stock" />
+                <field name="stock_value" />
             </list>
         </field>
     </record>
@@ -20,6 +21,10 @@
         <field name="model">pokestore.figure</field>
         <field name="arch" type="xml">
             <form string="Figura">
+                <header>
+                    <button name="action_deplete_stock" type="object" string="Agotar stock"
+                        class="btn-primary" />
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -31,11 +36,15 @@
                             <field name="rarity" />
                             <field name="price" />
                             <field name="stock" />
+                            <field name="stock_value" />
                             <field name="active" />
                         </group>
                     </group>
                     <group>
                         <field name="tag_ids" widget="many2many_tags" />
+                    </group>
+                    <group string="Notas internas">
+                        <field name="notes" nolabel="1" />
                     </group>
                 </sheet>
             </form>
