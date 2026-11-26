@@ -6,10 +6,13 @@
     "license": "LGPL-3",
     "depends": ["base"],
     "data": [
+        "security/pokestore_security.xml",
         "security/ir.model.access.csv",
+        "data/pokestore_collection_data.xml",
         "views/pokestore_figure_views.xml",
         "views/pokestore_menus.xml",
-        "data/pokestore_collection_data.xml",
+        
+
     ],
     "demo": [
         "demo/pokestore_demo.xml",
