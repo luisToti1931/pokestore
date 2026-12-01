@@ -5,11 +5,11 @@ class ResPartner(models.Model):
 
     _inherit = "res.partner"
 
-    codigo_coleccionista = fields.char(
+    codigo_coleccionista = fields.Char(
         string="Codigo de coleccionista"
     )
 
-    pokemon_favorito = fields.char(
+    pokemon_favorito = fields.Char(
         string="Pokemon favorito"
     )
 
