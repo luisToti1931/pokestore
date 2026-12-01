@@ -1,1 +1,1 @@
-from . import figure, collection, tag
+from . import figure, collection, tag, res_partner
